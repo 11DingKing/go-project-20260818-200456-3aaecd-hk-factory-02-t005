@@ -1,0 +1,21 @@
+# 佳木斯邮政无人设备检修服务 - 运行配置
+http:
+  addr: ":59937"
+  read_timeout_seconds: 15
+  write_timeout_seconds: 60
+  shutdown_timeout_seconds: 15
+storage:
+  data_dir: "./data"
+  db_file: "eqms.db"
+scheduler:
+  dispatch_interval_seconds: 2
+  overdue_interval_seconds: 5
+  capacity_interval_seconds: 10
+  max_retries: 5
+  backoff_seconds: 2
+stream:
+  replay_window: 10000
+  subscriber_buffer: 64
+  poll_interval_millis: 100
+worker:
+  enabled: true
